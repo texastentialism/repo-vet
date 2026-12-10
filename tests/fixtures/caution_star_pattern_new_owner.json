@@ -1,0 +1,27 @@
+{
+ "repo": "fake--owner/star-pattern",
+ "recorded_at": "2025-03-14T12:00:00+00:00",
+ "synthetic": "Invented data shaped like a real API response; it describes no real repo.",
+ "responses": {
+  "/repos/fake--owner/star-pattern": {
+   "status": 200,
+   "body": "{\"full_name\": \"fake--owner/star-pattern\", \"default_branch\": \"main\", \"archived\": false, \"fork\": false, \"license\": {\"spdx_id\": \"MIT\"}, \"open_issues_count\": 0, \"stargazers_count\": 240, \"forks_count\": 0, \"description\": \"An example app\", \"created_at\": \"2025-02-03T09:00:00Z\", \"pushed_at\": \"2025-02-04T10:00:00Z\", \"language\": \"JavaScript\", \"size\": 410}"
+  },
+  "/repos/fake--owner/star-pattern/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \"README.md\", \"type\": \"blob\", \"size\": 2400}, {\"path\": \"LICENSE\", \"type\": \"blob\", \"size\": 1070}, {\"path\": \"index.html\", \"type\": \"blob\", \"size\": 450}, {\"path\": \"package.json\", \"type\": \"blob\", \"size\": 300}, {\"path\": \"src/main.js\", \"type\": \"blob\", \"size\": 1800}, {\"path\": \"src/app.css\", \"type\": \"blob\", \"size\": 900}]}"
+  },
+  "/repos/fake--owner/star-pattern/readme": {
+   "status": 200,
+   "body": "(synthetic README)\n"
+  },
+  "/users/fake--owner": {
+   "status": 200,
+   "body": "{\"login\": \"fake--owner\", \"type\": \"User\", \"created_at\": \"2025-01-10T08:00:00Z\"}"
+  },
+  "/repos/fake--owner/star-pattern/contents/package.json?ref=main": {
+   "status": 200,
+   "body": "{\n \"name\": \"example-app\",\n \"scripts\": {\n  \"dev\": \"vite\",\n  \"build\": \"vite build\"\n }\n}"
+  }
+ }
+}

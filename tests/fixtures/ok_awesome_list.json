@@ -1,0 +1,23 @@
+{
+ "repo": "fake--owner5/awesome-example",
+ "recorded_at": "2025-03-14T12:00:00+00:00",
+ "synthetic": "Invented data shaped like a real API response; it describes no real repo.",
+ "responses": {
+  "/repos/fake--owner5/awesome-example": {
+   "status": 200,
+   "body": "{\"full_name\": \"fake--owner5/awesome-example\", \"default_branch\": \"main\", \"archived\": false, \"fork\": false, \"license\": {\"spdx_id\": \"CC0-1.0\"}, \"open_issues_count\": 30, \"stargazers_count\": 50000, \"forks_count\": 6000, \"description\": \"A curated list of example resources\", \"created_at\": \"2015-07-01T09:00:00Z\", \"pushed_at\": \"2025-03-12T10:00:00Z\", \"language\": null, \"size\": 2000}"
+  },
+  "/repos/fake--owner5/awesome-example/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \"readme.md\", \"type\": \"blob\", \"size\": 90000}, {\"path\": \"contributing.md\", \"type\": \"blob\", \"size\": 2500}, {\"path\": \"code-of-conduct.md\", \"type\": \"blob\", \"size\": 3000}, {\"path\": \".github/workflows/main.yml\", \"type\": \"blob\", \"size\": 400}]}"
+  },
+  "/repos/fake--owner5/awesome-example/readme": {
+   "status": 200,
+   "body": "(synthetic README)\n"
+  },
+  "/users/fake--owner5": {
+   "status": 200,
+   "body": "{\"login\": \"fake--owner5\", \"type\": \"User\", \"created_at\": \"2012-03-01T08:00:00Z\"}"
+  }
+ }
+}

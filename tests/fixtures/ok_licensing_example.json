@@ -1,0 +1,27 @@
+{
+ "repo": "fake--owner6/licensing-example",
+ "recorded_at": "2025-03-14T12:00:00+00:00",
+ "synthetic": "Invented data shaped like a real API response; it describes no real repo.",
+ "responses": {
+  "/repos/fake--owner6/licensing-example": {
+   "status": 200,
+   "body": "{\"full_name\": \"fake--owner6/licensing-example\", \"default_branch\": \"main\", \"archived\": false, \"fork\": false, \"license\": {\"spdx_id\": \"MIT\"}, \"open_issues_count\": 2, \"stargazers_count\": 60, \"forks_count\": 15, \"description\": \"Example desktop app that validates a license key with a Keygen-style licensing API and serves auto-updates\", \"created_at\": \"2019-03-01T09:00:00Z\", \"pushed_at\": \"2024-11-20T10:00:00Z\", \"language\": \"HTML\", \"size\": 120}"
+  },
+  "/repos/fake--owner6/licensing-example/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \"README.md\", \"type\": \"blob\", \"size\": 2000}, {\"path\": \"index.html\", \"type\": \"blob\", \"size\": 3000}, {\"path\": \"main.js\", \"type\": \"blob\", \"size\": 4000}, {\"path\": \"package.json\", \"type\": \"blob\", \"size\": 500}]}"
+  },
+  "/repos/fake--owner6/licensing-example/readme": {
+   "status": 200,
+   "body": "(synthetic README)\n"
+  },
+  "/users/fake--owner6": {
+   "status": 200,
+   "body": "{\"login\": \"fake--owner6\", \"type\": \"User\", \"created_at\": \"2017-02-01T08:00:00Z\"}"
+  },
+  "/repos/fake--owner6/licensing-example/contents/package.json?ref=main": {
+   "status": 200,
+   "body": "{\n \"name\": \"licensing-example\",\n \"scripts\": {\n  \"start\": \"electron .\"\n }\n}"
+  }
+ }
+}

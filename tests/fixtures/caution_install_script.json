@@ -1,0 +1,27 @@
+{
+ "repo": "fake--owner9/review-agent",
+ "recorded_at": "2025-03-14T12:00:00+00:00",
+ "synthetic": "Invented data shaped like a real API response; it describes no real repo.",
+ "responses": {
+  "/repos/fake--owner9/review-agent": {
+   "status": 200,
+   "body": "{\"full_name\": \"fake--owner9/review-agent\", \"default_branch\": \"main\", \"archived\": false, \"fork\": false, \"license\": {\"spdx_id\": \"MIT\"}, \"open_issues_count\": 30, \"stargazers_count\": 2400, \"forks_count\": 230, \"description\": \"Extendable code review agent\", \"created_at\": \"2022-08-01T09:00:00Z\", \"pushed_at\": \"2025-03-01T10:00:00Z\", \"language\": \"TypeScript\", \"size\": 6500}"
+  },
+  "/repos/fake--owner9/review-agent/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \"README.md\", \"type\": \"blob\", \"size\": 5500}, {\"path\": \"LICENSE\", \"type\": \"blob\", \"size\": 1070}, {\"path\": \"package.json\", \"type\": \"blob\", \"size\": 2000}, {\"path\": \"src/index.ts\", \"type\": \"blob\", \"size\": 8000}, {\"path\": \"src/review.ts\", \"type\": \"blob\", \"size\": 12000}, {\"path\": \"patches/example.patch\", \"type\": \"blob\", \"size\": 900}]}"
+  },
+  "/repos/fake--owner9/review-agent/readme": {
+   "status": 200,
+   "body": "(synthetic README)\n"
+  },
+  "/users/fake--owner9": {
+   "status": 200,
+   "body": "{\"login\": \"fake--owner9\", \"type\": \"User\", \"created_at\": \"2019-01-24T08:00:00Z\"}"
+  },
+  "/repos/fake--owner9/review-agent/contents/package.json?ref=main": {
+   "status": 200,
+   "body": "{\n \"name\": \"review-agent\",\n \"scripts\": {\n  \"build\": \"tsc\",\n  \"postinstall\": \"patch-package\"\n }\n}"
+  }
+ }
+}

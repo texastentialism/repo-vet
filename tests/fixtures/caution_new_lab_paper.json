@@ -1,0 +1,23 @@
+{
+ "repo": "fake--lab/paper-code",
+ "recorded_at": "2025-03-14T12:00:00+00:00",
+ "synthetic": "Invented data shaped like a real API response; it describes no real repo.",
+ "responses": {
+  "/repos/fake--lab/paper-code": {
+   "status": 200,
+   "body": "{\"full_name\": \"fake--lab/paper-code\", \"default_branch\": \"main\", \"archived\": false, \"fork\": false, \"license\": {\"spdx_id\": \"Apache-2.0\"}, \"open_issues_count\": 0, \"stargazers_count\": 320, \"forks_count\": 0, \"description\": \"Official code for our 2025 conference paper on retrieval-augmented agents\", \"created_at\": \"2025-02-12T09:00:00Z\", \"pushed_at\": \"2025-03-05T10:00:00Z\", \"language\": \"Python\", \"size\": 2400}"
+  },
+  "/repos/fake--lab/paper-code/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \"README.md\", \"type\": \"blob\", \"size\": 7000}, {\"path\": \"requirements.txt\", \"type\": \"blob\", \"size\": 400}, {\"path\": \"src/train.py\", \"type\": \"blob\", \"size\": 9000}, {\"path\": \"src/eval.py\", \"type\": \"blob\", \"size\": 5000}, {\"path\": \"configs/base.yaml\", \"type\": \"blob\", \"size\": 800}]}"
+  },
+  "/repos/fake--lab/paper-code/readme": {
+   "status": 200,
+   "body": "(synthetic README)\n"
+  },
+  "/users/fake--lab": {
+   "status": 200,
+   "body": "{\"login\": \"fake--lab\", \"type\": \"Organization\", \"created_at\": \"2025-02-01T08:00:00Z\"}"
+  }
+ }
+}

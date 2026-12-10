@@ -1,0 +1,23 @@
+{
+ "repo": "fake--owner4/skill-pack",
+ "recorded_at": "2025-03-14T12:00:00+00:00",
+ "synthetic": "Invented data shaped like a real API response; it describes no real repo.",
+ "responses": {
+  "/repos/fake--owner4/skill-pack": {
+   "status": 200,
+   "body": "{\"full_name\": \"fake--owner4/skill-pack\", \"default_branch\": \"main\", \"archived\": false, \"fork\": false, \"license\": {\"spdx_id\": \"MIT\"}, \"open_issues_count\": 1, \"stargazers_count\": 80, \"forks_count\": 10, \"description\": \"Prompt and skill collection for coding agents\", \"created_at\": \"2024-09-01T09:00:00Z\", \"pushed_at\": \"2025-03-10T10:00:00Z\", \"language\": \"HTML\", \"size\": 150}"
+  },
+  "/repos/fake--owner4/skill-pack/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \"README.md\", \"type\": \"blob\", \"size\": 6000}, {\"path\": \"index.html\", \"type\": \"blob\", \"size\": 26000}, {\"path\": \"skills/review/SKILL.md\", \"type\": \"blob\", \"size\": 4000}, {\"path\": \"skills/plan/SKILL.md\", \"type\": \"blob\", \"size\": 3500}, {\"path\": \"docs/architecture.md\", \"type\": \"blob\", \"size\": 24000}]}"
+  },
+  "/repos/fake--owner4/skill-pack/readme": {
+   "status": 200,
+   "body": "(synthetic README)\n"
+  },
+  "/users/fake--owner4": {
+   "status": 200,
+   "body": "{\"login\": \"fake--owner4\", \"type\": \"User\", \"created_at\": \"2016-09-14T08:00:00Z\"}"
+  }
+ }
+}

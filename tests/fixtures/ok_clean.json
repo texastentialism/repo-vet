@@ -1,0 +1,22 @@
+{
+ "repo": "texastentialism/vin-diligence",
+ "recorded_at": "2026-12-10T06:00:56+00:00",
+ "responses": {
+  "/repos/texastentialism/vin-diligence": {
+   "status": 200,
+   "body": "{\"full_name\": \"texastentialism/vin-diligence\", \"default_branch\": \"main\", \"stargazers_count\": 0, \"forks_count\": 0, \"open_issues_count\": 0, \"description\": \"Pre-purchase used-car check by VIN: decode, recalls, and complaints from NHTSA's free APIs. Runs a control query first, so a failed lookup reads as UNCHECKED and never as a clean record.\", \"created_at\": \"2026-12-09T06:02:01Z\", \"pushed_at\": \"2026-12-09T06:02:06Z\", \"language\": \"Python\", \"license\": {\"spdx_id\": \"MIT\"}, \"archived\": false, \"fork\": false, \"size\": 26}"
+  },
+  "/repos/texastentialism/vin-diligence/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \".gitignore\", \"type\": \"blob\", \"size\": 317}, {\"path\": \"LICENSE\", \"type\": \"blob\", \"size\": 1072}, {\"path\": \"README.md\", \"type\": \"blob\", \"size\": 6151}, {\"path\": \"examples\", \"type\": \"tree\"}, {\"path\": \"examples/ledger.json\", \"type\": \"blob\", \"size\": 525}, {\"path\": \"scripts\", \"type\": \"tree\"}, {\"path\": \"scripts/vin-check.py\", \"type\": \"blob\", \"size\": 17285}, {\"path\": \"skills\", \"type\": \"tree\"}, {\"path\": \"skills/vin-diligence\", \"type\": \"tree\"}, {\"path\": \"skills/vin-diligence/SKILL.md\", \"type\": \"blob\", \"size\": 16287}, {\"path\": \"skills/vin-diligence/scripts\", \"type\": \"tree\"}, {\"path\": \"skills/vin-diligence/scripts/verdict.py\", \"type\": \"blob\", \"size\": 6276}, {\"path\": \"skills/vin-diligence/source-tiers.yaml\", \"type\": \"blob\", \"size\": 9535}, {\"path\": \"tests\", \"type\": \"tree\"}, {\"path\": \"tests/test_vin_check.py\", \"type\": \"blob\", \"size\": 8887}]}"
+  },
+  "/repos/texastentialism/vin-diligence/readme": {
+   "status": 200,
+   "body": "(README omitted from fixture)\n"
+  },
+  "/users/texastentialism": {
+   "status": 200,
+   "body": "{\"login\": \"texastentialism\", \"type\": \"User\", \"created_at\": \"2026-01-15T02:50:36Z\"}"
+  }
+ }
+}

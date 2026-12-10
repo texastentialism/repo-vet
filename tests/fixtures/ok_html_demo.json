@@ -1,0 +1,23 @@
+{
+ "repo": "fake--owner3/html-demo",
+ "recorded_at": "2025-03-14T12:00:00+00:00",
+ "synthetic": "Invented data shaped like a real API response; it describes no real repo.",
+ "responses": {
+  "/repos/fake--owner3/html-demo": {
+   "status": 200,
+   "body": "{\"full_name\": \"fake--owner3/html-demo\", \"default_branch\": \"main\", \"archived\": false, \"fork\": false, \"license\": {\"spdx_id\": \"MIT\"}, \"open_issues_count\": 12, \"stargazers_count\": 8200, \"forks_count\": 5100, \"description\": \"A small example page for practicing pull requests\", \"created_at\": \"2016-05-10T09:00:00Z\", \"pushed_at\": \"2025-01-15T10:00:00Z\", \"language\": \"HTML\", \"size\": 4}"
+  },
+  "/repos/fake--owner3/html-demo/git/trees/main?recursive=1": {
+   "status": 200,
+   "body": "{\"truncated\": false, \"tree\": [{\"path\": \"README.md\", \"type\": \"blob\", \"size\": 300}, {\"path\": \"index.html\", \"type\": \"blob\", \"size\": 1100}, {\"path\": \"styles.css\", \"type\": \"blob\", \"size\": 600}]}"
+  },
+  "/repos/fake--owner3/html-demo/readme": {
+   "status": 200,
+   "body": "(synthetic README)\n"
+  },
+  "/users/fake--owner3": {
+   "status": 200,
+   "body": "{\"login\": \"fake--owner3\", \"type\": \"User\", \"created_at\": \"2013-04-02T08:00:00Z\"}"
+  }
+ }
+}
