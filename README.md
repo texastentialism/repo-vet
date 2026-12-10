@@ -1,22 +1,23 @@
 # repo-vet
 
-> Check a GitHub repo before you install it, and never get an all-clear that wasn't earned.
+> Check a GitHub repo's install scripts, hooks, and owner history before you install it.
 
-A pre-install check for GitHub repos, built for the skills, plugins, and MCP
-servers people now install into AI coding agents. It reads the public GitHub
-API without cloning anything and flags what deserves a human read: install
-scripts, Claude Code hook configs, `curl | bash` instructions, a brand-new
-owner account, download phrases in the description, and stars without
-forks. Each check records whether it ran, so a rate limit or a network
-failure shows up as UNVERIFIED and never as OK.
+It is built for the skills, plugins, and MCP servers you install into AI
+coding agents. It reads the public GitHub API,
+clones nothing, and flags things to read before you install: install scripts,
+Claude Code hook configs, `curl | bash` instructions, a brand-new owner
+account, download phrases in the description, and stars without forks. Each
+check records whether it ran. If a check fails because of a rate limit or
+network error, the verdict is UNVERIFIED.
 
-This repo has two parts:
+It has two parts:
 
-- **`scripts/repo-vet.py`**: a standalone CLI. No install and no dependencies
-  beyond the standard library (Python 3.9 or newer; tested on 3.9 and 3.15).
+- **`scripts/repo-vet.py`**: a Python script you run from the command line. It
+  uses only the standard library (checked on Python 3.9.6 and 3.15.2,
+  December 2026).
 - **`skills/repo-vet/`**: a [Claude Code](https://claude.com/claude-code)
   skill. It tells Claude to run the check before installing or recommending a
-  repo, and how to report each verdict without rounding UNVERIFIED up to safe.
+  repo and how to report each verdict.
 
 ## Install
 
@@ -25,7 +26,7 @@ git clone https://github.com/texastentialism/repo-vet.git
 cd repo-vet
 ```
 
-The CLI needs no install. Run it from the cloned folder (see below).
+Run the script from the cloned folder (see Usage).
 
 To use the Claude Code skill, copy it and the script into your skills folder:
 
@@ -34,8 +35,8 @@ mkdir -p ~/.claude/skills/repo-vet
 cp skills/repo-vet/SKILL.md scripts/repo-vet.py ~/.claude/skills/repo-vet/
 ```
 
-Then, in a Claude Code session, ask something like "is this repo safe to
-install?" with a GitHub link.
+In a Claude Code session, give Claude a GitHub link and ask "is this repo safe
+to install?"
 
 ## Usage
 
@@ -61,10 +62,10 @@ some/repo  ->  UNVERIFIED
   [NOT CHECKED] metadata: GitHub rate limit reached (set GITHUB_TOKEN or run `gh auth login`)
 ```
 
-CAUTION on a well-known repo is expected. It means "read this before you run
-it," not "this is malicious."
+CAUTION on a well-known repo is common. It means "read this before you run
+it."
 
-### Verdicts and exit codes
+### Verdicts And Exit Codes
 
 | Exit | Verdict | Meaning |
 |---|---|---|
@@ -79,7 +80,7 @@ With several repos, the highest code wins. HIGH-RISK-SIGNALS outranks
 UNVERIFIED, so a repo with two risk signals still reads HIGH-RISK-SIGNALS
 when one of its other checks failed.
 
-### What it checks
+### What It Checks
 
 | Flag | Level | Trigger |
 |---|---|---|
@@ -95,26 +96,27 @@ when one of its other checks failed.
 | FORK, MOVED, ARCHIVED, STALE, EMPTY, NO-README | CAUTION | As named; STALE means no push in 12 months, MOVED means the name redirects |
 | COMBINED-SIGNALS | HIGH-RISK-SIGNALS | DOWNLOAD-WORDING together with STAR-PATTERN or NEW-OWNER |
 
-No single signal reaches HIGH-RISK-SIGNALS. Each has ordinary explanations:
-a download manager says "free download", a real launch can be starred before
-anyone forks it, and every account is new once. NEW-OWNER and STAR-PATTERN
-together don't reach it either: a new account's repos are always young, so a
-new research lab's first paper repo shows both. Licensing words ("keygen",
-"license key", "activation") are not signals at all, because licensing
-vendors use them. The thresholds are constants at the top of the script.
+HIGH-RISK-SIGNALS needs DOWNLOAD-WORDING plus a second signal. Each signal has
+ordinary explanations: a download manager says "free download", a real launch
+can be starred before anyone forks it, and every account is new once.
+NEW-OWNER and STAR-PATTERN together don't reach it either: a new account's
+repos are always young, so a new research lab's first paper repo shows both.
+Licensing words ("keygen", "license key", "activation") are not signals,
+because licensing vendors use them. The thresholds are constants at the top of
+the script.
 
-The cost of that caution: HIGH-RISK-SIGNALS is rare, and many repos that a
-person would find suspicious read CAUTION. Read the CAUTION flags.
+As a result, HIGH-RISK-SIGNALS is rare, and many repos a person would find
+suspicious read CAUTION. Read the CAUTION flags.
 
-**What was tested, and what wasn't.** On 2026-12-10 the tool ran live on 65
+### Live Test, December 2026
+
+On 2026-12-10 the tool ran live on 65
 public repos chosen to look like the cases above without being them: tiny
 HTML demos and templates, awesome-lists, docs sites, small CLIs, young
 projects with many stars from known organizations, two new research labs'
 paper repos, licensing vendors and their examples, download managers, game
 mod tools, and HTML-only reference sites. None reached HIGH-RISK-SIGNALS.
-That is a spot check, not a guarantee: false positives are possible, so
-treat the verdict as a list of things to look at, and read the signals
-before you decide.
+This was a spot check, and false positives are still possible.
 
 Flag text quotes the repo's own description, README lines, file paths,
 `package.json` scripts, and repo and owner names. Every one of those prints
@@ -125,14 +127,14 @@ selectors, Hangul fillers, blank Braille), and caps each quote (120
 characters for a README line, 160 for the description, 100 for a file
 path). The words are still the repo author's. Treat them as data.
 
-### Rate limits
+### Rate Limits
 
 Each repo costs four to six API requests. Without a token GitHub allows 60
 an hour, about ten repos. The script uses `$GITHUB_TOKEN`, `$GH_TOKEN`, or
 `gh auth token` when one is available, which raises the limit to 5,000. The
 token only needs to read public repos.
 
-## What it can't do
+## What It Can't Do
 
 - **It doesn't read the source.** OK means the metadata and install surface
   raised no flags. Read any installer, hook, or `postinstall` script before you
@@ -144,7 +146,10 @@ token only needs to read public repos.
   them all. For a per-stargazer analysis, see
   [StarScout](https://github.com/hehao98/StarScout).
 - **README checks are text matches.** AGENT-CONFIG fires on a README that
-  talks about hooks, including security tools that scan for them.
+  talks about hooks, including security tools that scan for them. A README that
+  only mentions risky patterns in prose (for example `curl | bash` or hook
+  configs) can trigger PIPE-TO-SHELL or AGENT-CONFIG. Running repo-vet on its
+  own repo shows this.
 - **PIPE-TO-SHELL catches single commands only.** It catches `curl … | bash`
   (also with `sudo -E` or `env`), `bash -c "$(curl …)"`, `eval "$(curl …)"`,
   `bash <(curl …)`, `iwr … | iex`, and `iex (irm …)`, with `wget` and other
@@ -157,7 +162,7 @@ token only needs to read public repos.
 - **Root manifests only.** It reads `package.json` and `setup.py` at the repo
   root, not in subfolders.
 - **Very large repos read UNVERIFIED.** GitHub truncates the file listing past
-  100,000 entries or 7 MB, and a partial listing never counts as clean.
+  100,000 entries or 7 MB, and a partial listing is reported as UNVERIFIED.
 - **GitHub only.** No GitLab, Bitbucket, or package registries.
 
 ## Tests
@@ -189,14 +194,14 @@ counts and sizes, and renames files, so the fixture can't be traced back to
 the real repo. The script refuses to write it if scrubbing changes the
 verdict.
 
-## How it was built
+## How It Was Built
 
 Built with Claude Code. It started as a helper for triaging repos that turned
 up in saved links. Earlier versions reached their top verdict on a single
 signal, on licensing words, or on two signals that always come together, and
 misjudged HTML demos, skills collections, licensing examples, and new research
-labs' repos. That is why the top verdict now needs download phrases plus one
-more signal, and names what it saw instead of judging the owner.
+labs' repos. The top verdict now needs download phrases plus one more signal,
+and each flag quotes what the tool saw.
 
 ## License
 
